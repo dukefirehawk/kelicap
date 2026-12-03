@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.0.2
+
+### Fixes in 2.0.2
+
+* **Signals:** Works with `alien_signals` 2.5, and now requires it (`^2.5.0`, where 2.0.1 required `>=2.4.0 <2.5.0`)
+
 ## 2.0.1
 
 ### Fixes in 2.0.1
