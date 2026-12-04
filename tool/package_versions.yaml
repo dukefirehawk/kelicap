@@ -1,6 +1,6 @@
 sdk: ">=3.13.0 <4.0.0"
 
-alien_signals: ">=2.4.0 <2.5.0"
+alien_signals: ^2.5.0
 analyzer: ^14.0.0
 args: ^2.6.0
 async: ^2.12.0
@@ -24,7 +24,7 @@ meta: ^1.16.0
 mockito: ^5.4.4
 kelicap_ast: ^2.0.1
 kelicap_compiler: ^2.0.1
-kelicap: ^2.0.1
+kelicap: ^2.0.2
 kelicap_test: ^2.0.1
 kelicap_router: ^2.0.1
 kelicap_observable: ^2.0.1

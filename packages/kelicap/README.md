@@ -80,7 +80,7 @@ And `web/index.html` loads it:
 
 ## Build and run
 
-During development, build and serve the app, rebuilding it as files change, at (<http://localhost:8080>):
+During development, build and serve the app, rebuilding it as files change, at `http://localhost:8080`:
 
 ```bash
 dart pub get
