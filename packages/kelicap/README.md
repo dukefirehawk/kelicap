@@ -6,7 +6,7 @@
 [![Null Safety](https://img.shields.io/badge/null-safety-brightgreen)](https://dart.dev/null-safety)
 [![License](https://img.shields.io/github/license/dukefirehawk/kelicap)](https://github.com/dukefirehawk/kelicap/blob/main/LICENSE)
 
-Kelicap is a lightweight web framework for Dart that renders native HTML. It is a modernized fork of AngularDart (ngdart) for Dart 3.13 and later, built on [`package:web`](https://pub.dev/packages/web). Its template syntax stays close to AngularDart and to Angular up to version 16, but Kelicap follows its own path rather than Angular's newer features. It is a pure Dart web framework, with no aim to mimic or bridge to Flutter.
+Kelicap is a lightweight web framework for Dart that renders native HTML. It is a modernized fork of AngularDart (ngdart) for Dart 3.14 and later, built on [`package:web`](https://pub.dev/packages/web). Its template syntax stays close to AngularDart and to Angular up to version 16, but Kelicap follows its own path rather than Angular's newer features. It is a pure Dart web framework, with no aim to mimic or bridge to Flutter.
 
 This package is the runtime: components, directives, pipes, dependency injection, change detection and bootstrapping. Its builder runs the Kelicap compiler on your project when you build it.
 
@@ -26,7 +26,7 @@ A library of UI components, [`kelicap_components`](https://github.com/dukefireha
 
 ## Getting started
 
-Kelicap needs Dart 3.13 or later. The quickest start is `kelicap create <name>`, of [`kelicap_cli`](https://pub.dev/packages/kelicap_cli). To set up a project by hand, add to `pubspec.yaml`:
+Kelicap needs Dart 3.14 or later. The quickest start is `kelicap create <name>`, of [`kelicap_cli`](https://pub.dev/packages/kelicap_cli). To set up a project by hand, add to `pubspec.yaml`:
 
 ```yaml
 dependencies:

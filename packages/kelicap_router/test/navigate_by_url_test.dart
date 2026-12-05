@@ -1,5 +1,4 @@
 import 'package:collection/collection.dart';
-import 'package:mockito/mockito.dart';
 import 'package:test/test.dart';
 
 import 'package:kelicap_router/kelicap_router.dart';
@@ -10,84 +9,71 @@ import 'package:kelicap_test/kelicap_test.dart';
 
 void main() {
   tearDown(disposeAnyRunningTest);
-  late MockRouter mockRouter;
-  late Router router;
+  late RecordingRouter router;
 
   group('navigateByUrl', () {
     setUp(() {
-      mockRouter = MockRouter();
-      when(mockRouter.navigate('', any))
-          .thenAnswer((_) => Future.value(NavigationResult.success));
-      router = DelegatingRouter(mockRouter);
+      router = RecordingRouter();
     });
 
     test('invokes navigate', () {
       router.navigateByUrl('/to/path');
-      expect(verify(mockRouter.navigate(captureAny, captureAny)).captured, [
-        '/to/path',
-        navigationParams(),
-      ]);
+      router.expectNavigated('/to/path', navigationParams());
     });
 
     test('invokes navigate with query parameters', () {
       router.navigateByUrl('/to/path?q=hello%20world');
-      expect(verify(mockRouter.navigate(captureAny, captureAny)).captured, [
+      router.expectNavigated(
         '/to/path',
         navigationParams(queryParameters: {'q': 'hello world'}),
-      ]);
+      );
     });
 
     test('invokes navigate with fragment identifier', () {
       router.navigateByUrl('/to/path#with-fragment');
-      expect(verify(mockRouter.navigate(captureAny, captureAny)).captured, [
+      router.expectNavigated(
         '/to/path',
         navigationParams(fragment: 'with-fragment'),
-      ]);
+      );
     });
 
     test('invokes navigate with reload', () {
       router.navigateByUrl('/to/path', reload: true);
-      expect(verify(mockRouter.navigate(captureAny, captureAny)).captured, [
-        '/to/path',
-        navigationParams(reload: true),
-      ]);
+      router.expectNavigated('/to/path', navigationParams(reload: true));
     });
 
     test('invokes navigate with replace', () {
       router.navigateByUrl('/to/path', replace: true);
-      expect(verify(mockRouter.navigate(captureAny, captureAny)).captured, [
-        '/to/path',
-        navigationParams(replace: true),
-      ]);
+      router.expectNavigated('/to/path', navigationParams(replace: true));
     });
   });
 }
 
-class MockRouter extends Mock implements Router {
-  @override
-  Future<NavigationResult> navigate(
-    String? path, [
-    NavigationParams? navigationParams,
-  ]) => super.noSuchMethod(
-    Invocation.method(#navigate, [path, navigationParams]),
-    returnValue: Future<NavigationResult>.value(NavigationResult.success),
-    returnValueForMissingStub: Future<NavigationResult>.value(
-      NavigationResult.success,
-    ),
-  ) as Future<NavigationResult>;
-}
+/// A router whose [navigate] only records its arguments, to test what
+/// [navigateByUrl] passes to it.
+class RecordingRouter extends RouterImpl {
+  /// The arguments of each call to [navigate], in order.
+  final navigateCalls = <(String, NavigationParams?)>[];
 
-class DelegatingRouter extends RouterImpl {
-  final Router _delegate;
-
-  DelegatingRouter(this._delegate)
-    : super(Location(MockLocationStrategy()), null);
+  RecordingRouter() : super(Location(MockLocationStrategy()), null);
 
   @override
   Future<NavigationResult> navigate(
     String path, [
     NavigationParams? navigationParams,
-  ]) => _delegate.navigate(path, navigationParams);
+  ]) {
+    navigateCalls.add((path, navigationParams));
+    return Future.value(NavigationResult.success);
+  }
+
+  /// Expects [navigate] to have been called once, with [path] and with
+  /// navigation parameters that match [params].
+  void expectNavigated(String path, Matcher params) {
+    expect(navigateCalls, hasLength(1));
+    final (navigatedPath, navigationParams) = navigateCalls.single;
+    expect(navigatedPath, path);
+    expect(navigationParams, params);
+  }
 }
 
 Matcher navigationParams({

@@ -1,6 +1,5 @@
 import 'package:web/web.dart';
 
-import 'package:mockito/mockito.dart';
 import 'package:test/test.dart';
 import 'package:kelicap/kelicap.dart';
 
@@ -8,13 +7,14 @@ import 'package:kelicap_router/kelicap_router.dart';
 
 import 'package:kelicap_test/kelicap_test.dart';
 
+import '../fake_platform_location.dart';
 import 'hash_location_strategy_test.template.dart' as ng;
 
-final platformLocation = MockPlatformLocation();
+final platformLocation = FakePlatformLocation();
 
 void main() {
   setUp(() {
-    reset(platformLocation);
+    platformLocation.reset();
   });
 
   tearDown(disposeAnyRunningTest);
@@ -32,34 +32,16 @@ void main() {
     await testFixture.update((c) {
       c.anchor?.click();
     });
-    verify(platformLocation.pushState(any, '', '#/foo')).called(1);
+    expect(
+      platformLocation.pushStateCalls.where(
+        (call) => call.$2 == '' && call.$3 == '#/foo',
+      ),
+      hasLength(1),
+    );
   });
 }
 
 PlatformLocation platformLocationFactory() => platformLocation;
-
-class MockPlatformLocation extends Mock implements BrowserPlatformLocation {
-  @override
-  String get pathname => super.noSuchMethod(
-    Invocation.getter(#pathname),
-    returnValue: '',
-    returnValueForMissingStub: '',
-  ) as String;
-
-  @override
-  String get search => super.noSuchMethod(
-    Invocation.getter(#search),
-    returnValue: '',
-    returnValueForMissingStub: '',
-  ) as String;
-
-  @override
-  String get hash => super.noSuchMethod(
-    Invocation.getter(#hash),
-    returnValue: '',
-    returnValueForMissingStub: '',
-  ) as String;
-}
 
 @GenerateInjector([
   routerProvidersHash,

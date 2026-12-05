@@ -1,5 +1,17 @@
 # Change Log
 
+## 2.1.0
+
+Released with the other Kelicap packages, as 2.1.0.
+
+### Fixes in 2.1.0
+
+* **SDK:** Requires Dart 3.14.0 or later, where 2.0.1 required Dart 3.13.0. Users of Dart 3.13 keep getting 2.0.1
+* **Dependencies:** Requires `kelicap_ast` and `kelicap_common` 2.1.0
+* **Dependencies:** Works with `build` 5 as well as 4 (`>=4.0.0 <6.0.0`, where 2.0.1 required `^4.0.0`), so an app can use `build_runner` 2.17 or later
+* **Templates:** The warning about a `<script>` or `<style>` element that a template ignores links to the [Security](https://dukefirehawk.gitbook.io/kelicap-docs/docs/user-guide/security) page of the Kelicap documentation, where it linked to Angular's security guide
+* **Errors:** The errors about an element, attribute or event that the compiler can't find say how to accept it with `@skipSchemaValidationFor`, and the errors about `late` or non-nullable inputs and queries say why they are refused and what to declare instead. They pointed to `go/` links, which only work inside Google, and the first ones asked to add the project to a list there
+
 ## 2.0.1
 
 ### Fixes in 2.0.1

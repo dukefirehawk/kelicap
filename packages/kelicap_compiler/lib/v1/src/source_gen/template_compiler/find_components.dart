@@ -503,7 +503,10 @@ class _ComponentVisitor
         BuildError.forElement(
           field,
           'Inputs cannot be "late final".\n\n'
-          'See go/kelicap-null-safety-faq#inputs.',
+          'Kelicap sets an input again each time the value bound to it '
+          'changes, and a "late final" field throws when it is set a second '
+          'time. Declare the input "late" without "final", or make it '
+          'nullable, or give it a setter.',
         ),
       );
     }
@@ -515,7 +518,9 @@ class _ComponentVisitor
         BuildError.forElement(
           member,
           'ViewChild and ContentChild queries must be nullable.\n\n'
-          'See go/kelicap-null-safety-faq#viewchild-contentchild.',
+          'Kelicap sets the query to null when no child matches it, such as '
+          'when the child is inside an *ngIf that is false. Declare its type '
+          'nullable, such as "HTMLElement?".',
         ),
       );
     }
@@ -527,7 +532,11 @@ class _ComponentVisitor
         BuildError.forElement(
           field,
           'View and content queries cannot be "late".\n\n'
-          'See go/kelicap-null-safety-faq.',
+          'A query may have no result yet, or none at all, such as when its '
+          'child is inside an *ngIf that is false, and reading a "late" '
+          'field before it is set throws. Declare a single-child query '
+          'nullable, such as "HTMLElement?", and give a list query an '
+          'initial value, such as "List<HTMLElement> items = [];".',
         ),
       );
     }

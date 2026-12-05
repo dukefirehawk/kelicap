@@ -3,20 +3,20 @@ description: End to end tests for AngularDart.
 publish_to: none
 
 environment:
-  sdk: ">=3.13.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
 
 resolution: workspace
 
 dependencies:
   build_test: ^3.0.0
-  build: ^4.0.0
+  build: ">=4.0.0 <6.0.0"
   collection: ^1.17.0
   source_gen: ^4.0.0
   logging: ^1.3.0
-  kelicap_common: ^2.0.1
-  kelicap_compiler: ^2.0.1
-  kelicap_test: ^2.0.1
-  kelicap: ^2.0.1
+  kelicap_common: ^2.1.0
+  kelicap_compiler: ^2.1.0
+  kelicap_test: ^2.1.0
+  kelicap: ^2.1.0
   test: ^1.22.2
   web: ^1.1.1
   glob: ^2.1.3
@@ -30,7 +30,6 @@ dev_dependencies:
   dart_style: ^3.0.1
   lints: ^6.0.0
   meta: ^1.8.0
-  mockito: ^5.3.2
   package_config: ^3.0.0
   source_span: ^1.9.1
   term_glyph: ^1.2.1

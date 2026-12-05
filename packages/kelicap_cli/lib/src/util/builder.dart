@@ -16,6 +16,17 @@ final RegExp _binaryFileTypes = RegExp(
 
 Builder buildTemplate([BuilderOptions? options]) => _TemplateBuilder();
 
+/// Whether a file of a project template, whose path inside the template
+/// starts with [rootSegment], is copied into the projects it creates.
+///
+/// Leaves out the `build` folder, `pubspec.lock`, and the files and folders
+/// whose name starts with a dot, except `.gitignore`.
+bool isTemplateFile(String rootSegment) {
+  if (rootSegment == 'build' || rootSegment == 'pubspec.lock') return false;
+  if (_allowedDotFiles.contains(rootSegment)) return true;
+  return !rootSegment.startsWith('.');
+}
+
 class _TemplateBuilder implements Builder {
   @override
   Future build(BuildStep buildStep) async {
@@ -26,20 +37,10 @@ class _TemplateBuilder implements Builder {
     );
 
     final filteredAssets =
-        await buildStep.findAssets(Glob('templates/$name/**')).where((asset) {
-            // This function filters out some assets(files) that we don't need to include in our template
-            final rootSegment = asset.pathSegments[2];
-
-            if (rootSegment == 'build' || rootSegment == 'pubspec.lock') {
-              // If it contains the build folder or pubspec.lock
-              return false;
-            } else if (_allowedDotFiles.contains(rootSegment)) {
-              // If it's a .gitignore file
-              return true;
-            } else {
-              return !rootSegment.startsWith('.');
-            }
-          }).toList()
+        await buildStep
+              .findAssets(Glob('templates/$name/**'))
+              .where((asset) => isTemplateFile(asset.pathSegments[2]))
+              .toList()
           ..sort();
 
     final items = await _getLines(filteredAssets, buildStep)

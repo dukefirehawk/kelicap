@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0
+
+### Fixes in 2.1.0
+
+* **SDK:** Requires Dart 3.14.0 or later, where 2.0.0 required Dart 3.13.0. Users of Dart 3.13 keep getting 2.0.0
+* **New project:** `kelicap create` makes a project that requires Dart 3.14.0 or later, `kelicap` 2.1.0 or later, and `kelicap_test` 2.1.0 or later, where it required Dart 3.13.0 and 2.0.1 of both
+* **New project:** `kelicap create` makes a project without a `build_version` dev dependency, which it did not use, and which requires `build` 4. Until `kelicap_components` allows `build` 5, the project still resolves to `build` 4
+* **Dependencies:** Works with `build` 5 as well as 4 (`>=4.0.0 <6.0.0`, where 2.0.0 required `^4.0.0`), so an app can use `build_runner` 2.17 or later
+
 ## 2.0.0
 
 ### New in 2.0.0
