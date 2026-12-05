@@ -10,13 +10,6 @@ import 'recursive_template_visitor.dart';
 import '../view_compiler/view_compiler_utils.dart';
 import '../../../../v2/context.dart';
 
-const String optedOutValidator =
-    'If your project uses selector css styling '
-    'heavily, or the templates contain external custom elements not supported by '
-    'ACX, then this feature might not be a good fit for your project. To prevent '
-    'compilation errors, please add your project to the disallow list in '
-    'go/opted-out-missing-directive-validator';
-
 /// A validator to catch missing elements, direcitves, attributes, and outputs.
 ///
 /// Issue a warning when @skipSchemaValidationFor annotation not found and
@@ -52,7 +45,8 @@ class MissingDirectiveValidator
           ast.sourceSpan,
           'A selector in @skipSchemaValidationFor="'
           '${ast.skipSchemaValidationForSelector}" does not match this '
-          'element.\n$optedOutValidator',
+          'element. Remove the selectors that match neither the element nor '
+          'one of its attributes or events.',
         ),
       );
     }
@@ -71,8 +65,9 @@ class MissingDirectiveValidator
           ast.sourceSpan,
           "Can't find '<$elementName>'. Please check that the spelling "
           'is correct, and that the intended component is included in the '
-          "host component's list of directives. "
-          'See more details go/skipschemavalidationfor.\n$optedOutValidator',
+          "host component's list of directives. If it is a custom element "
+          'that no Kelicap component defines, such as one of a JavaScript '
+          'library, add @skipSchemaValidationFor="$elementName" to it.',
         ),
       );
     }
@@ -175,8 +170,10 @@ class MissingDirectiveValidator
           "Can't bind to '${ast.name}' since it isn't an input of any "
           'bound directive or a native property. Please check that the '
           'spelling is correct, or that the intended directive is included '
-          "in the host component's list of directives. "
-          'See more details go/skipschemavalidationfor.\n$optedOutValidator',
+          "in the host component's list of directives. If the element "
+          'takes it although Kelicap does not know it, such as a custom '
+          'element of a JavaScript library, add '
+          '@skipSchemaValidationFor="[${ast.name}]" to the element.',
         ),
       );
     }
@@ -233,8 +230,9 @@ class MissingDirectiveValidator
           'of any bound directive or a native event. Please check '
           'that the spelling is correct, and that the intended '
           "directive is included in the host component's list of "
-          'directives. See more details go/skipschemavalidationfor.\n'
-          '$optedOutValidator',
+          'directives. If the element fires it although Kelicap does not '
+          'know it, such as a custom element of a JavaScript library, add '
+          '@skipSchemaValidationFor="[$name]" to the element.',
         ),
       );
     }

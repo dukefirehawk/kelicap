@@ -1386,7 +1386,8 @@ String _getEventName(ast.EventAst event) =>
 
 /// Visitor which filters elements that are not supported in Kelicap templates.
 class _ElementFilter extends ast.RecursiveTemplateAstVisitor<void> {
-  static const _securityUrl = 'https://angular.dev/best-practices/security';
+  static const _securityUrl =
+      'https://dukefirehawk.gitbook.io/kelicap-docs/docs/user-guide/security';
 
   @override
   ast.ElementAst? visitElement(ast.ElementAst astNode, [_]) {

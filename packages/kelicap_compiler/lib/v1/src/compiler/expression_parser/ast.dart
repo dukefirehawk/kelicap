@@ -244,7 +244,7 @@ class KeyedWrite extends AST {
 /// differently in terms of how it is evaluated (and converted to Dart code by
 /// the generator).
 ///
-/// See go/kelicap/guide/syntax#pipes.
+/// See https://dukefirehawk.gitbook.io/kelicap-docs/docs/user-guide/pipes.
 ///
 /// ```
 /// // $pipe.foo('bar', 'baz')

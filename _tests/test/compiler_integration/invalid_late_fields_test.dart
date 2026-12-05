@@ -98,4 +98,20 @@ void main() {
       }
     """);
   });
+
+  test('should compile a children query field with an initial value', () async {
+    await compilesNormally("""
+      import 'package:web/web.dart';
+      import '$ngImport';
+
+      @Component(
+        selector: 'example-comp',
+        template: '<div></div>',
+      )
+      class ExampleComp {
+        @ViewChildren('div')
+        List<Element> divs = [];
+      }
+    """);
+  });
 }
