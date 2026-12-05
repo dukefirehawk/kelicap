@@ -1,4 +1,3 @@
-import 'package:mockito/mockito.dart';
 import 'package:test/test.dart';
 import 'package:web/web.dart' as web;
 
@@ -79,7 +78,7 @@ void main() {
       );
     });
     test('should return custom accessor when provided', () {
-      var customAccessor = MockValueAccessor();
+      var customAccessor = FakeValueAccessor();
       var checkboxAccessor = CheckboxControlValueAccessor(
         web.document.createElement('input') as web.HTMLElement,
       );
@@ -93,7 +92,7 @@ void main() {
       );
     });
     test('should throw when more than one custom accessor is provided', () {
-      ControlValueAccessor<dynamic> customAccessor = MockValueAccessor();
+      ControlValueAccessor<dynamic> customAccessor = FakeValueAccessor();
       expect(
         () => selectValueAccessor([customAccessor, customAccessor]),
         throwsWith('More than one custom value accessor matches'),
@@ -119,4 +118,17 @@ void main() {
   });
 }
 
-class MockValueAccessor extends Mock implements ControlValueAccessor<dynamic> {}
+/// A custom value accessor, which does nothing.
+class FakeValueAccessor implements ControlValueAccessor<dynamic> {
+  @override
+  void writeValue(dynamic obj) {}
+
+  @override
+  void registerOnChange(ChangeFunction<dynamic> f) {}
+
+  @override
+  void registerOnTouched(TouchFunction f) {}
+
+  @override
+  void onDisabledChanged(bool isDisabled) {}
+}
