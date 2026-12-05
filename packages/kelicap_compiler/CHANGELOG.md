@@ -1,5 +1,14 @@
 # Change Log
 
+## 2.1.0
+
+Released with the other Kelicap packages, as 2.1.0.
+
+### Fixes in 2.1.0
+
+* **SDK:** Requires Dart 3.14.0 or later, where 2.0.1 required Dart 3.13.0. Users of Dart 3.13 keep getting 2.0.1
+* **Dependencies:** Requires `kelicap_ast` and `kelicap_common` 2.1.0
+
 ## 2.0.1
 
 ### Fixes in 2.0.1

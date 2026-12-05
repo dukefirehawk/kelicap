@@ -5,12 +5,12 @@ description: Compares change detection of plain fields with signals in Kelicap.
 version: 0.1.0
 
 environment:
-  sdk: ">=3.13.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
 
 publish_to: none
 
 dependencies:
-  kelicap: ^2.0.1
+  kelicap: ^2.1.0
   web: ^1.1.1
 
 dev_dependencies:

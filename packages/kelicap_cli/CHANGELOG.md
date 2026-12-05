@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+### Fixes in 2.0.1
+
+* **SDK:** Requires Dart 3.14.0 or later, where 2.0.0 required Dart 3.13.0. Users of Dart 3.13 keep getting 2.0.0
+* **New project:** `kelicap create` makes a project that requires Dart 3.14.0 or later, `kelicap` 2.1.0 or later, and `kelicap_test` 2.1.0 or later, where it required Dart 3.13.0 and 2.0.1 of both
+
 ## 2.0.0
 
 ### New in 2.0.0

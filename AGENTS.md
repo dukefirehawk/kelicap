@@ -18,7 +18,7 @@ The project is set up as a Dart monorepo using the native Dart `workspace` featu
 
 ## Tech Stack
 
-- **Language**: Dart `>=3.13.0 <4.0.0`
+- **Language**: Dart `>=3.14.0 <4.0.0`
 - **DOM Interop**: Uses `package:web` (`^1.1.1`)
 - **Monorepo Tooling**: Dart workspaces and Melos.
 - **Dependencies**: Uses `build`, `build_web_compilers`, `built_value`, `sanitize_html`, etc.

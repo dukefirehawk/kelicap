@@ -3,14 +3,14 @@ name: hello_world
 version: 0.1.0
 
 environment:
-  sdk: ">=3.13.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
 
 publish_to: none
 
 dependencies:
-  kelicap: ^2.0.1
-  kelicap_router: ^2.0.1
-  kelicap_forms: ^2.0.1
+  kelicap: ^2.1.0
+  kelicap_router: ^2.1.0
+  kelicap_forms: ^2.1.0
   http: ^1.6.0
   web: ^1.1.1
   build_runner: ^2.4.0
